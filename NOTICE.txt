@@ -1,0 +1,16 @@
+This directory contains the unmodified MediaPipe Tasks Vision ES module, WebAssembly loaders and binaries from @mediapipe/tasks-vision 0.10.3, and the MediaPipe Hand Landmarker (full) float16 model bundle, revision 1.
+
+MediaPipe project and contributors, Google LLC.
+License: Apache License, Version 2.0. See LICENSE.txt for the upstream license and notices.
+
+Runtime distribution:
+https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.3.tgz
+
+Model distribution:
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+
+Model card and license:
+https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full
+
+Upstream license file:
+https://github.com/google-ai-edge/mediapipe/blob/v0.10.3/LICENSE

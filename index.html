@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070e1a">
+  <title>Thah Dt Xmas 2026 · Cây thông Giáng Sinh</title>
+  <link rel="stylesheet" href="noel-polices.css">
+  <link rel="stylesheet" href="noel-3d.css">
+  <link rel="stylesheet" href="noel-loi-chuc.css">
+  <script defer src="noel-three.min.js"></script>
+  <script defer src="noel-monde-3d.js"></script>
+  <script defer src="noel-photos-3d.js"></script>
+  <script defer src="noel-tay-3d.js"></script>
+  <script defer src="noel-loi-chuc.js"></script>
+  <script defer src="noel-3d.js"></script>
+</head>
+<body>
+<svg class="icon-sheet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1c.9 7 3.5 9.8 10 11-6.5 1.2-9.1 4-10 11C11.1 16 8.5 13.2 2 12c6.5-1.2 9.1-4 10-11Z"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12-1c2 1.7 2 4.3 0 6m3-9c3.5 3.4 3.5 8.6 0 12"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 10l12-3"/><ellipse cx="5.5" cy="18" rx="2.8" ry="2" fill="currentColor"/><ellipse cx="17.5" cy="15" rx="2.8" ry="2" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="hand" viewBox="0 0 24 24"><path d="M6.8 13.3 5.2 7.2c-.4-1.6 1.6-2.1 2.1-.6l1.4 4.1-1-6.3c-.2-1.5 1.9-1.9 2.2-.3l1.2 6.1-.4-7c-.1-1.6 2.1-1.7 2.3-.2l.7 7.4.5-5.7c.2-1.5 2.3-1.2 2.2.3l-.3 8.5 1.6-2.5c.9-1.3 2.7-.3 2.1 1.1l-2.4 5.7c-1 2.4-2.4 3.9-5.5 3.9-2.6 0-4.1-1.5-5.5-3.6l-3.9-5.3c-.9-1.3.8-2.5 1.9-1.4Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+  <div id="winter-intro" role="status"><p>✨ Thah Dt đang mời bạn tới giáng sinh của anh ấy... ✨</p></div>
+  <main id="christmas-scene" class="postcard" data-view="tree" data-controls="hand" data-camera="off" inert>
+    <canvas id="tree-canvas" tabindex="0" aria-label="Cây thông, ba hộp quà lời chúc và album ảnh Giáng Sinh" aria-describedby="scene-keys"></canvas>
+    <header class="masthead">
+      <h1>Thah Dt Xmas 2026</h1>
+      <div class="tools">
+        <button type="button" id="music-control" aria-label="Bật nhạc" title="Bật nhạc" aria-pressed="false"><svg aria-hidden="true"><use href="#note"/></svg><span>Play Music</span></button>
+        <button type="button" id="gesture-control" aria-label="Bật điều khiển bằng tay" title="Bật điều khiển bằng tay" aria-pressed="false"><svg aria-hidden="true"><use href="#hand"/></svg></button>
+        <details id="help"><summary aria-label="Cách khám phá" title="Cách khám phá">?</summary>
+          <div class="guide">
+            <p><strong>Mở quà</strong>Đưa vòng sáng đến một hộp quà dưới gốc cây. Chụm ngón cái và ngón trỏ để mở lời chúc. Nắm tay để gấp thiệp.</p>
+            <p><strong>Xem ảnh</strong>Xòe tay ở nửa trên của cây để mở album. Di chuyển tay để xoay góc nhìn. Đưa tay lại gần hoặc ra xa camera để thu phóng. Chụm hai ngón trên một bức ảnh để xem gần, thả ngón để trả ảnh. Nắm tay để về cây thông.</p>
+            <p><strong>Chuột và cảm ứng</strong>Ở chế độ này, chạm vào hộp quà để đọc thiệp hoặc chạm ngôi sao để xem ảnh. Kéo để xoay, cuộn hoặc dùng hai ngón để thu phóng.</p>
+            <p id="scene-keys"><strong>Bàn phím</strong>Trong chế độ chuột và cảm ứng, dùng Tab để chọn hộp quà, Enter để mở, Esc để đóng. Khi ở khung cây, dùng các phím mũi tên để xoay, + và − để thu phóng.</p>
+            <div class="guide-actions">
+              <button id="manual-control" class="glass-button" type="button">Dùng chuột hoặc cảm ứng</button>
+              <button id="import-button" type="button"><svg aria-hidden="true"><use href="#plus"/></svg>Thêm ảnh</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </header>
+    <button type="button" class="star-trigger" id="star-trigger" title="Mở không gian ảnh" aria-label="Mở không gian ảnh từ ngôi sao"></button>
+    <div id="hand-cursor" aria-hidden="true" hidden></div>
+    <div class="invitation" id="tree-actions">
+      <p id="invite-hint">Cho phép dùng camera để mở quà bằng tay.</p>
+      <div class="input-actions">
+        <button id="import-photos" type="button">Chọn ảnh từ máy của bạn</button>
+        <button id="open-gift" type="button"><svg aria-hidden="true"><use href="#hand"/></svg>Bật camera</button>
+        <button id="manual-shortcut" type="button">Dùng chuột hoặc cảm ứng</button>
+      </div>
+    </div>
+    <div class="space-dock" id="space-actions" hidden>
+      <p id="space-hint">Kéo để xoay · Cuộn để thu phóng · Chạm vào ảnh để xem</p>
+      <button type="button" class="glass-button" id="gather"><svg aria-hidden="true"><use href="#spark"/></svg>Gom về cây thông</button>
+    </div>
+    <div class="space-dock" id="photo-actions" hidden>
+      <div class="photo-toolbar">
+        <button type="button" class="round-btn prev" id="previous-photo" aria-label="Ảnh trước" title="Ảnh trước"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <output id="photo-count" aria-live="polite"></output>
+        <button type="button" class="round-btn" id="next-photo" aria-label="Ảnh tiếp theo" title="Ảnh tiếp theo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" class="glass-button" id="release-photo"><svg aria-hidden="true"><use href="#cross"/></svg>Thả ảnh</button>
+      </div>
+    </div>
+    <output id="scene-status" role="status" aria-live="polite"></output>
+    <input id="photo-input" hidden type="file" accept="image/*" multiple>
+    <audio id="carol" src="th.mp3" preload="none" loop></audio>
+  </main>
+</body>
+</html>

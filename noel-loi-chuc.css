@@ -1,0 +1,129 @@
+.wish-letter {
+  --wish-ink: #873849;
+  width: min(28.5rem, calc(100% - 2.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  margin: auto;
+  border: 1px solid #e8d6b0;
+  border-radius: 3px;
+  background: #f8f1df;
+  color: #342d22;
+  color-scheme: light;
+  box-shadow: 0 22px 80px #010812a1, 0 3px 10px #01081240;
+}
+.wish-letter::backdrop {
+  background: rgb(2 10 18 / 65%);
+  backdrop-filter: blur(4px);
+}
+.wish-paper {
+  position: relative;
+  padding: 2.6rem clamp(1.75rem, 7vw, 3.25rem) 2.1rem;
+  background: radial-gradient(ellipse at top left, #fffbf0, transparent 76%), #f7efdf;
+}
+.wish-paper::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #bd9d6770;
+  pointer-events: none;
+}
+.wish-ribbon {
+  position: absolute;
+  top: -1px;
+  right: clamp(1.7rem, 7vw, 3.25rem);
+  display: grid;
+  justify-items: center;
+  width: 1.9rem;
+  height: 3.3rem;
+  padding-top: 1.1rem;
+  background: var(--wish-ink);
+  color: #fbe6b7;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 81%, 0 100%);
+}
+.wish-ribbon svg { width: .8rem; height: .8rem; fill: currentColor; stroke: none; }
+.wish-date {
+  margin: 0;
+  color: #65573f;
+  font: 600 .73rem/1.5 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#wish-title {
+  margin: 1.1rem 0 .85rem;
+  color: var(--wish-ink);
+  font: 400 clamp(1.95rem, 7.5vw, 2.6rem)/1.12 'Times New Roman', 'Noto Serif', serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#wish-message {
+  margin: 0;
+  font: 400 clamp(1.05rem, 3.7vw, 1.17rem)/1.6 'Times New Roman', 'Noto Serif', serif;
+}
+.wish-signature {
+  margin: 1.25rem 0 1.6rem;
+  color: var(--wish-ink);
+  font: italic 1.4rem/1.2 Georgia, 'Times New Roman', serif;
+}
+.wish-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem .75rem;
+  padding-top: .95rem;
+  border-top: 1px solid #c4ae85;
+  font: .8rem/1.45 'Segoe UI', system-ui, sans-serif;
+}
+.wish-close {
+  min-height: 42px;
+  border: 1px solid var(--wish-ink);
+  border-radius: 2px;
+  padding: .55rem 1rem;
+  color: var(--wish-ink);
+  background: transparent;
+  font-weight: 600;
+}
+.wish-close:hover, .wish-close:focus-visible { color: #fffaf0; background: var(--wish-ink); }
+.wish-close:focus-visible { outline-color: var(--wish-ink); }
+.wish-gesture-hint { display: none; color: #5e5341; }
+.postcard[data-controls="hand"] .wish-gesture-hint { display: inline; }
+
+.wish-gift-keys { display: none; }
+.postcard[data-view="tree"][data-controls="pointer"] .wish-gift-keys {
+  position: absolute;
+  z-index: 4;
+  top: 48%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+}
+.wish-gift-keys:not(:focus-within) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wish-gift-keys button {
+  padding: .55rem 1.15rem;
+  border: 1px solid var(--edge);
+  border-radius: 1.2rem;
+  background: #0c1d2e;
+  color: var(--snow);
+  font: 600 .85rem/1.4 'Segoe UI', system-ui, sans-serif;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wish-letter[open] { animation: unfold-wish .32s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes unfold-wish {
+    from { opacity: 0; transform: perspective(720px) translateY(14px) rotateX(-5deg); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (max-height: 450px) {
+  .wish-paper { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .wish-signature { margin: .8rem 0; }
+}
