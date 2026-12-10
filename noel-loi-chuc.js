@@ -4,16 +4,16 @@
   // Keep the wishes in the same order as the wrapped gifts around the tree.
   const wishes = [
     {
-      wrapping: 'đỏ', color: '#873849', title: 'Một đêm thật ấm',
-      message: 'Chúc bạn có một bữa cơm Giáng sinh thật ấm. Nếu năm nay phải đón lễ xa nhà, mong khi điện thoại sáng lên, bạn được nghe đúng giọng mình đang nhớ.'
+      wrapping: 'đỏ', color: '#873849', title: 'Lời chúc số 1',
+      message: 'Chúc iem có một Giáng sinh thật ấm áp, luôn khỏe mạnh, ăn ngon mỗi ngày và ngủ ngon mỗi tối ạaa.'
     },
     {
-      wrapping: 'xanh lá', color: '#2b5a4c', title: 'Hẹn một buổi gặp nhau',
-      message: 'Mong cái hẹn “hôm nào gặp nhé” của bạn và một người bạn cũ sớm thành một buổi chiều ngồi bên nhau. Chúc hai bạn mải kể chuyện đến lúc cà phê nguội mà vẫn chưa muốn về.'
+      wrapping: 'xanh lá', color: '#2b5a4c', title: 'Lời chúc số 2',
+      message: 'Chúc em luôn xinh đẹp và vui vẻ và nói chuyện cùng anh =))).'
     },
     {
-      wrapping: 'xanh dương', color: '#405977', title: 'Gửi bạn của năm tới',
-      message: 'Bạn còn nhớ điều mình từng muốn thử mà cứ để dành mãi không? Chúc bạn năm tới đủ can đảm để bắt đầu, và có một người hào hứng nói “Đi thôi, tớ đi cùng!”'
+      wrapping: 'xanh dương', color: '#405977', title: 'Lời chúc số 3',
+      message: 'Merry Christmas! Mong mọi điều ước của em đều được ông già Noel nghe thấy, gói ghém thật kỹ rồi gửi tặng em nhaa!'
     }
   ];
 
